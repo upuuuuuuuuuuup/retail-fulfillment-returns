@@ -6,6 +6,7 @@ __pycache__/
 vendor/retail-data-generator/
 data/raw/
 data/generated/
+data/interim/
 
 *.parquet
 .pytest_cache/
