@@ -11,8 +11,14 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 TABLES = [
     "products",
+    "stores",
+    "customers",
     "ecommerce_orders",
     "ecommerce_order_items",
+    "fulfillment",
+    "returns",
+    "pos_transactions",
+    "pos_transaction_items",
 ]
 
 for table_name in TABLES:
@@ -30,6 +36,14 @@ for table_name in TABLES:
             .fillna(0)
             .astype(int)
         )
+    elif table_name == "customers":
+        df["preferred_store_id"] = df["preferred_store_id"].astype("Int64")
+    elif table_name == "fulfillment":
+        df["is_on_time"] = (
+            df["is_on_time"]
+            .map({True: 1, False: 0, "True": 1, "False": 0})
+            .astype("Int64")
+        )
 
     # 3. 输出 CSV
     output_path = OUTPUT_DIR / f"{table_name}.csv"
@@ -38,4 +52,4 @@ for table_name in TABLES:
     print("已生成：", output_path)
     print(f"文件大小：{output_path.stat().st_size / 1024 / 1024:.2f} MB")
 
-print("\n三张核心表转换完成。")
+print("\n非库存表转换完成。")
